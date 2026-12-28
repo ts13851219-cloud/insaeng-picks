@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FFF6E9">
+<meta name="description" content="인생 한 스푼 영상에서 소개한 추천 생활템을 한곳에서 모아 보는 페이지입니다. (쿠팡 파트너스 활동 고지 포함)">
+<title>인생 한 스푼 · 영상 속 추천 생활템</title>
+<style>
+  :root {
+    --bg: #FFF6E9;
+    --card: #FFFFFF;
+    --ink: #22180F;
+    --ink-soft: #4A3B2C;
+    --accent: #C2410C;
+    --accent-press: #9A3409;
+    --notice-bg: #FFF1C9;
+    --notice-border: #B45309;
+    --line: #E8D9C3;
+    --chip-bg: #FBEFE0;
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "맑은 고딕", system-ui, -apple-system, sans-serif;
+    font-size: 19px;
+    line-height: 1.55;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  a { color: inherit; }
+
+  /* Header */
+  .site-header {
+    padding: 20px 18px 14px;
+    text-align: center;
+    background: #FFFDF8;
+    border-bottom: 1px solid var(--line);
+  }
+  .site-header .brand-line {
+    display: inline-block;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: #FFFFFF;
+    background: var(--accent);
+    padding: 6px 14px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  .site-header h1 {
+    margin: 0;
+    font-size: 1.55rem;
+    line-height: 1.3;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  .site-header p {
+    margin: 8px 0 0;
+    font-size: 1rem;
+    color: var(--ink-soft);
+  }
+
+  /* FTC disclosure: pinned at the very top while scrolling */
+  .disclosure {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--notice-bg);
+    border-bottom: 3px solid var(--notice-border);
+    padding: 12px 16px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+  }
+  .disclosure .notice-inner {
+    max-width: 720px;
+    margin: 0 auto;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 0.92rem;
+    font-weight: 700;
+    line-height: 1.45;
+    color: #3B2405;
+  }
+  .disclosure .notice-mark {
+    flex: none;
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: #FFFFFF;
+    background: var(--notice-border);
+    border-radius: 8px;
+    padding: 3px 7px;
+    margin-top: 2px;
+    white-space: nowrap;
+  }
+
+  /* Main */
+  main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 20px 16px 8px;
+  }
+  .section-title {
+    margin: 4px 0 14px;
+    font-size: 1.25rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-title::before {
+    content: "";
+    display: inline-block;
+    width: 8px;
+    height: 1.25em;
+    border-radius: 4px;
+    background: var(--accent);
+  }
+
+  /* Product card */
+  .card {
+    background: var(--card);
+    border: 2px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin: 0 0 22px;
+    box-shadow: 0 4px 14px rgba(60, 40, 10, 0.07);
+  }
+  .card-media {
+    position: relative;
+    background: #FFFFFF;
+    border-bottom: 1px solid var(--line);
+  }
+  .card-media img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    max-height: 360px;
+    object-fit: contain;
+    padding: 14px;
+  }
+  .ep-tag {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: var(--accent);
+    color: #FFFFFF;
+    font-size: 0.95rem;
+    font-weight: 800;
+    padding: 7px 13px;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+  }
+  .ep-tag.upcoming { background: #1D4ED8; }
+
+  .card-body { padding: 16px 16px 18px; }
+  .product-name {
+    margin: 0 0 4px;
+    font-size: 1.32rem;
+    line-height: 1.35;
+    font-weight: 800;
+  }
+  .product-spec {
+    margin: 0 0 12px;
+    font-size: 1.02rem;
+    color: var(--ink-soft);
+    font-weight: 600;
+  }
+  .price {
+    margin: 0 0 4px;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1.3;
+  }
+  .price-note {
+    margin: 0 0 12px;
+    font-size: 0.98rem;
+    color: var(--ink-soft);
+  }
+  .features {
+    list-style: none;
+    margin: 0 0 16px;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .features li {
+    background: var(--chip-bg);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 13px;
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: #3D2A14;
+  }
+  .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 62px;
+    padding: 14px 16px;
+    background: var(--accent);
+    color: #FFFFFF;
+    font-size: 1.22rem;
+    font-weight: 800;
+    text-decoration: none;
+    text-align: center;
+    border-radius: 14px;
+    box-shadow: 0 4px 0 var(--accent-press);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--accent-press); }
+  .btn .arrow { font-size: 1.15em; line-height: 1; }
+
+  /* Footer */
+  footer {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 6px 16px 34px;
+    text-align: center;
+  }
+  .channel-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 62px;
+    padding: 14px 16px;
+    background: #FFFFFF;
+    color: #B91C1C;
+    font-size: 1.18rem;
+    font-weight: 800;
+    text-decoration: none;
+    border: 2px solid #B91C1C;
+    border-radius: 14px;
+  }
+  .channel-btn:active { background: #FEECEC; }
+  .footer-note {
+    margin: 16px 0 0;
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+    line-height: 1.5;
+  }
+
+  @media (min-width: 600px) {
+    body { font-size: 20px; }
+    .site-header h1 { font-size: 1.8rem; }
+    .card-body { padding: 20px 22px 22px; }
+    .card-media img { max-height: 420px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .btn:active { transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <span class="brand-line">인생 한 스푼</span>
+  <h1>인생 한 스푼 · 영상 속 추천 생활템</h1>
+  <p>영상에서 소개한 생활템을 한곳에 모았습니다.</p>
+</header>
+
+<aside class="disclosure" role="note" aria-label="쿠팡 파트너스 활동 고지">
+  <div class="notice-inner">
+    <span class="notice-mark">광고 고지</span>
+    <span>이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 가격·재고·배송 정보는 쿠팡 기준이며 변동될 수 있습니다.</span>
+  </div>
+</aside>
+
+<main>
+  <h2 class="section-title">추천 생활템 3가지</h2>
+
+  <!-- 1. EP07 곰표한일 EMF 카본 탄소매트 -->
+  <article class="card">
+    <div class="card-media">
+      <span class="ep-tag">EP07</span>
+      <img src="assets/gompyo-hanil-msp-c100gy-main.jpg" width="640" height="640" loading="lazy" decoding="async" alt="곰표한일 EMF 카본 탄소매트 베이지그레이">
+    </div>
+    <div class="card-body">
+      <h3 class="product-name">곰표한일 EMF 카본 탄소매트</h3>
+      <p class="product-spec">MSP-C100GY · 싱글 105×180cm, 베이지그레이</p>
+      <p class="price">40,750원</p>
+      <p class="price-note">와우할인 기준 · 로켓배송</p>
+      <ul class="features">
+        <li>KC 인증</li>
+        <li>자동 꺼짐 타이머</li>
+        <li>세탁 가능</li>
+        <li>EMF</li>
+      </ul>
+      <a class="btn" href="https://link.coupang.com/a/jQqV0G38cm" target="_blank" rel="noopener sponsored">쿠팡에서 자세히 보기 <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+  </article>
+
+  <!-- 2. 12/30 공개 테팔 디스플레이 디지털 전기포트 -->
+  <article class="card">
+    <div class="card-media">
+      <span class="ep-tag upcoming">12/30 공개</span>
+      <img src="assets/tefal-display-ko8528kr-main.jpg" width="640" height="640" loading="lazy" decoding="async" alt="테팔 디스플레이 디지털 전기포트 스테인리스">
+    </div>
+    <div class="card-body">
+      <h3 class="product-name">테팔 디스플레이 디지털 전기포트</h3>
+      <p class="product-spec">KO8528KR · 1L, 스테인리스</p>
+      <p class="price">41,500원</p>
+      <p class="price-note">로켓배송</p>
+      <ul class="features">
+        <li>5단계 온도 조절(40~100°C)</li>
+        <li>30분 보온</li>
+        <li>무선</li>
+      </ul>
+      <a class="btn" href="https://link.coupang.com/a/jQqrkBLH5M" target="_blank" rel="noopener sponsored">쿠팡에서 자세히 보기 <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+  </article>
+
+  <!-- 3. EP06 락앤락 메트로 머그 텀블러 -->
+  <article class="card">
+    <div class="card-media">
+      <span class="ep-tag">EP06</span>
+      <img src="assets/locknlock-metro-mug-main.jpg" width="640" height="640" loading="lazy" decoding="async" alt="락앤락 메트로 머그 텀블러 올드타운아이보리">
+    </div>
+    <div class="card-body">
+      <h3 class="product-name">락앤락 메트로 머그 텀블러</h3>
+      <p class="product-spec">600ml, 올드타운아이보리</p>
+      <p class="price">18,960~21,010원</p>
+      <p class="price-note">와우쿠폰가/일반가 · 로켓배송</p>
+      <ul class="features">
+        <li>이중 진공 보온·보냉</li>
+        <li>넓은 입구</li>
+        <li>손잡이</li>
+      </ul>
+      <a class="btn" href="https://link.coupang.com/a/jQnFm5yYBE" target="_blank" rel="noopener sponsored">쿠팡에서 자세히 보기 <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+  </article>
+</main>
+
+<footer>
+  <a class="channel-btn" href="https://www.youtube.com/@인생한스푼채널" target="_blank" rel="noopener">▶ 유튜브 채널 '인생 한 스푼'으로 돌아가기</a>
+  <p class="footer-note">이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.<br>가격·재고·배송 정보는 쿠팡 기준이며 변동될 수 있습니다.</p>
+</footer>
+
+</body>
+</html>
